@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Innings — A Retired Railway Officer's Guide to Meaningful Work</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #faf8f4;
+    --rust: #c44b2b;
+    --gold: #d4a853;
+    --gold-light: #f5e6c4;
+    --sage: #4a6741;
+    --sage-light: #e8efe6;
+    --blue-dark: #2c3e6b;
+    --blue-muted: #6b7fb5;
+    --warm-gray: #8a8578;
+    --border: #e0dbd3;
+    --card-bg: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(196,75,43,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 20%, rgba(212,168,83,0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #faf8f4 0%, #f3efe8 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(0,0,0,0.02) 79px, rgba(0,0,0,0.02) 80px),
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(0,0,0,0.02) 79px, rgba(0,0,0,0.02) 80px);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+
+  .hero-badge .dot {
+    width: 8px; height: 8px;
+    background: var(--rust);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 1.05;
+    max-width: 900px;
+    color: var(--ink);
+    animation: fadeSlideUp 0.8s ease 0.15s both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(17px, 2vw, 21px);
+    color: var(--warm-gray);
+    max-width: 650px;
+    margin-top: 28px;
+    font-weight: 400;
+    line-height: 1.7;
+    animation: fadeSlideUp 0.8s ease 0.3s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 52px;
+    animation: fadeSlideUp 0.8s ease 0.45s both;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-stat .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--rust);
+  }
+
+  .hero-stat .label {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-top: 4px;
+  }
+
+  .train-line {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rust), var(--gold), var(--sage), var(--blue-dark));
+  }
+
+  /* ── SECTIONS ── */
+  .content-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 32px; height: 2px;
+    background: var(--rust);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  .section-desc {
+    font-size: 17px;
+    color: var(--warm-gray);
+    max-width: 660px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+
+  /* ── FASTEST PATH ── */
+  .fastest-path {
+    background:
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(212,168,83,0.07) 0%, transparent 60%),
+      var(--cream);
+    border-top: 1px solid var(--border);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 48px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--rust), var(--gold), var(--sage));
+    border-radius: 2px;
+  }
+
+  .timeline-step {
+    position: relative;
+    margin-bottom: 40px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .timeline-step:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  }
+
+  .timeline-step::before {
+    content: '';
+    position: absolute;
+    left: -40px; top: 36px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--rust);
+    background: var(--cream);
+  }
+
+  .timeline-step:nth-child(2)::before { border-color: var(--gold); }
+  .timeline-step:nth-child(3)::before { border-color: var(--sage); }
+
+  .step-week {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 8px;
+  }
+
+  .timeline-step:nth-child(2) .step-week { color: var(--gold); }
+  .timeline-step:nth-child(3) .step-week { color: var(--sage); }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .step-body {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.75;
+  }
+
+  .step-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .highlight-box {
+    display: inline-block;
+    background: var(--gold-light);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: #8a6d20;
+  }
+
+  /* ── INCOME STREAMS ── */
+  .streams-section {
+    border-top: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(74,103,65,0.05) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .streams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .stream-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .stream-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.07);
+  }
+
+  .stream-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+
+  .stream-card:nth-child(1)::before { background: linear-gradient(90deg, var(--blue-dark), var(--blue-muted)); }
+  .stream-card:nth-child(2)::before { background: linear-gradient(90deg, var(--gold), #e8c96a); }
+  .stream-card:nth-child(3)::before { background: linear-gradient(90deg, var(--sage), #6b9960); }
+
+  .stream-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .stream-card:nth-child(1) .stream-icon { background: rgba(44,62,107,0.08); }
+  .stream-card:nth-child(2) .stream-icon { background: rgba(212,168,83,0.12); }
+  .stream-card:nth-child(3) .stream-icon { background: rgba(74,103,65,0.08); }
+
+  .stream-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .stream-card p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .stream-earning {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sage-light);
+    color: var(--sage);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── CERTIFICATIONS TABLE ── */
+  .cert-section {
+    border-top: 1px solid var(--border);
+  }
+
+  .cert-table-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .cert-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+
+  .cert-table thead {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .cert-table th {
+    padding: 16px 20px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .cert-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .cert-table tbody tr:last-child td { border-bottom: none; }
+
+  .cert-table tbody tr:hover {
+    background: rgba(212,168,83,0.04);
+  }
+
+  .cert-name {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .priority-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .priority-essential {
+    background: rgba(196,75,43,0.1);
+    color: var(--rust);
+  }
+
+  .priority-high {
+    background: rgba(212,168,83,0.15);
+    color: #8a6d20;
+  }
+
+  .priority-medium {
+    background: rgba(107,127,181,0.12);
+    color: var(--blue-dark);
+  }
+
+  .priority-low {
+    background: rgba(138,133,120,0.1);
+    color: var(--warm-gray);
+  }
+
+  .priority-optional {
+    background: rgba(74,103,65,0.08);
+    color: var(--sage);
+  }
+
+  .priority-free {
+    background: rgba(74,103,65,0.12);
+    color: var(--sage);
+  }
+
+  /* ── PLATFORMS ── */
+  .platforms-section {
+    border-top: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(44,62,107,0.04) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .platform-group {
+    margin-bottom: 40px;
+  }
+
+  .platform-group-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .platform-group-title .emoji {
+    font-size: 20px;
+  }
+
+  .platform-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .platform-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: all 0.2s ease;
+  }
+
+  .platform-chip:hover {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+
+  .platform-chip .chip-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(196,75,43,0.08);
+    color: var(--rust);
+  }
+
+  /* ── ONLINE PRESENCE ── */
+  .online-section {
+    border-top: 1px solid var(--border);
+  }
+
+  .online-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .online-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .online-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.06);
+  }
+
+  .online-card .card-emoji {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .online-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .online-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .online-card .revenue-note {
+    margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  /* ── 90-DAY PLAN ── */
+  .plan-section {
+    border-top: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse 40% 40% at 50% 0%, rgba(196,75,43,0.04) 0%, transparent 60%),
+      var(--cream);
+  }
+
+  .plan-phases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .plan-phase {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .plan-phase::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+
+  .plan-phase:nth-child(1)::before { background: var(--rust); }
+  .plan-phase:nth-child(2)::before { background: var(--gold); }
+  .plan-phase:nth-child(3)::before { background: var(--sage); }
+  .plan-phase:nth-child(4)::before { background: var(--blue-dark); }
+
+  .phase-days {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .plan-phase:nth-child(1) .phase-days { color: var(--rust); }
+  .plan-phase:nth-child(2) .phase-days { color: var(--gold); }
+  .plan-phase:nth-child(3) .phase-days { color: var(--sage); }
+  .plan-phase:nth-child(4) .phase-days { color: var(--blue-dark); }
+
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .phase-tasks {
+    list-style: none;
+  }
+
+  .phase-tasks li {
+    font-size: 14px;
+    color: #555;
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .phase-tasks li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--warm-gray);
+    font-weight: 600;
+  }
+
+  /* ── PENSION NOTE ── */
+  .pension-banner {
+    background: var(--ink);
+    color: #fff;
+    padding: 48px;
+    border-radius: 24px;
+    margin: 0 40px 80px;
+    max-width: 1020px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pension-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,83,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .pension-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .pension-banner h3 span { color: var(--gold); }
+
+  .pension-banner p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.75;
+    max-width: 700px;
+    position: relative;
+  }
+
+  /* ── LEGAL NOTE ── */
+  .legal-callout {
+    background: rgba(196,75,43,0.06);
+    border-left: 4px solid var(--rust);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin-top: 48px;
+  }
+
+  .legal-callout h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 8px;
+  }
+
+  .legal-callout p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 48px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer .closing-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--ink);
+    max-width: 700px;
+    margin: 0 auto 12px;
+    line-height: 1.3;
+  }
+
+  footer .closing-quote em { color: var(--rust); font-style: italic; }
+
+  footer .closing-sub {
+    font-size: 14px;
+    color: var(--warm-gray);
+  }
+
+  .footer-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--rust), var(--gold), var(--sage), var(--blue-dark));
+  }
+
+  /* ── INCOME TRAJECTORY ── */
+  .income-visual {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    margin-top: 40px;
+  }
+
+  .income-visual h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .income-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    height: 180px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+  }
+
+  .income-bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .income-bar {
+    width: 100%;
+    max-width: 80px;
+    border-radius: 10px 10px 0 0;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .income-bar:hover { filter: brightness(1.1); }
+
+  .income-bar .bar-label {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .income-bar-group .bar-period {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--warm-gray);
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .bar-y1 { height: 25%; background: linear-gradient(180deg, var(--rust), #d4644a); }
+  .bar-y1 .bar-label { color: var(--rust); }
+  .bar-y2 { height: 55%; background: linear-gradient(180deg, var(--gold), #e8c96a); }
+  .bar-y2 .bar-label { color: #8a6d20; }
+  .bar-y3 { height: 100%; background: linear-gradient(180deg, var(--sage), #6b9960); }
+  .bar-y3 .bar-label { color: var(--sage); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { padding: 40px 24px; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .content-wrap { padding: 0 24px; }
+    section { padding: 60px 0; }
+    .pension-banner { margin: 0 24px 60px; padding: 32px 24px; }
+    .cert-table { font-size: 13px; }
+    .cert-table th, .cert-table td { padding: 12px 14px; }
+    .timeline { padding-left: 36px; }
+    .timeline-step { padding: 24px; }
+    .timeline-step::before { left: -28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div style="max-width: 1100px; margin: 0 auto; position: relative; z-index: 1;">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Actionable Playbook · 2026
+    </div>
+    <h1>Your <em>Second Innings</em> Starts Here.</h1>
+    <p class="hero-subtitle">
+      A retired Indian Railways officer's complete guide to building meaningful, well-compensated part-time work — leveraging equity market expertise, railway credibility, and Bhopal's growing financial ecosystem.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number">₹50K–1L</span>
+        <span class="label">Monthly by 12–18 months</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">₹6,810</span>
+        <span class="label">Total startup cost</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">4 weeks</span>
+        <span class="label">First income stream live</span>
+      </div>
+    </div>
+  </div>
+  <div class="train-line"></div>
+</section>
+
+<!-- ═══════════ FASTEST PATH ═══════════ -->
+<section class="fastest-path">
+  <div class="content-wrap">
+    <div class="section-label">Fastest Path</div>
+    <h2 class="section-title">Become a Mutual Fund Distributor in 4 Weeks</h2>
+    <p class="section-desc">
+      The single best fit for this profile — leveraging existing knowledge of KFinKart, MyCams, and mutual fund markets. Generates recurring trail commissions that compound year after year.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="step-week">Week 1</div>
+        <div class="step-title">Register & Prep for NISM Exam</div>
+        <div class="step-body">
+          Book the <strong>NISM Series V-A</strong> exam at the Bhopal test center (Arera Colony, above IDBI Bank). Cost: <span class="highlight-box">₹1,500</span>. 100 MCQs, no negative marking, 50% to pass. Download the free NISM workbook. With existing mutual fund knowledge, <strong>1–2 weeks of preparation</strong> is enough. Officers over 50 can alternatively attend a one-day NISM CPE program instead.
+        </div>
+      </div>
+
+      <div class="timeline-step">
+        <div class="step-week">Week 2–3</div>
+        <div class="step-title">Apply for AMFI Registration (ARN)</div>
+        <div class="step-body">
+          After passing the exam, apply online at amfi.camsonline.com. Upload NISM certificate, PAN, Aadhaar, photos, and cancelled cheque. Complete KYD verification (fully online). Registration fee: <span class="highlight-box">₹3,540 + ₹1,770 EUIN</span>. Total cost to become a registered distributor: approximately <strong>₹6,810</strong>.
+        </div>
+      </div>
+
+      <div class="timeline-step">
+        <div class="step-week">Week 3–4</div>
+        <div class="step-title">Empanel & Start Distributing</div>
+        <div class="step-body">
+          Join <strong>NJ Wealth</strong> (51,700+ distributors, auto-empanelment with 40+ AMCs) or register on <strong>BSE StAR MF / MFUtility</strong>. Bhopal is a <strong>B-30 city</strong> — AMCs pay bonus trail commissions (up to 30 bps extra) on new inflows, a genuine advantage over metro distributors.
+        </div>
+      </div>
+    </div>
+
+    <div class="income-visual">
+      <h4>Realistic Income Trajectory — MF Distribution</h4>
+      <div class="income-bars">
+        <div class="income-bar-group">
+          <div class="income-bar bar-y1">
+            <span class="bar-label">₹5K–15K/mo</span>
+          </div>
+          <span class="bar-period">Year 1<br><small style="font-weight:400;color:#aaa;">Building phase</small></span>
+        </div>
+        <div class="income-bar-group">
+          <div class="income-bar bar-y2">
+            <span class="bar-label">₹15K–40K/mo</span>
+          </div>
+          <span class="bar-period">Year 2–3<br><small style="font-weight:400;color:#aaa;">₹2–5 Cr AUM</small></span>
+        </div>
+        <div class="income-bar-group">
+          <div class="income-bar bar-y3">
+            <span class="bar-label">₹50K–1L+/mo</span>
+          </div>
+          <span class="bar-period">Year 3+<br><small style="font-weight:400;color:#aaa;">All streams combined</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ INCOME STREAMS ═══════════ -->
+<section class="streams-section">
+  <div class="content-wrap">
+    <div class="section-label">Parallel Tracks</div>
+    <h2 class="section-title">Three Additional Income Streams</h2>
+    <p class="section-desc">
+      Stack these alongside MF distribution for a diversified portfolio career. Each leverages a different part of the skill set.
+    </p>
+
+    <div class="streams-grid">
+      <div class="stream-card">
+        <div class="stream-icon">📈</div>
+        <h3>Zerodha Authorized Person</h3>
+        <p>Already a Zerodha Kite user — becoming a sub-broker is natural. Requires NISM Series VIII certification (₹1,500). Zerodha charges zero security deposit, only ₹11,000 total. Revenue share: 20%–50% of brokerage generated, plus 10% ongoing on referred clients.</p>
+        <div class="stream-earning">↑ 20–50% revenue share</div>
+      </div>
+
+      <div class="stream-card">
+        <div class="stream-icon">🎓</div>
+        <h3>Stock Market Teaching</h3>
+        <p>Bhopal's financial education market is growing but underserved. Weekend workshops at co-working spaces (MP Nagar, ₹499/hr), railway colony halls, or home. 15–20 session programs at ₹3K–₹8K per student. Two monthly batches of 10–15 students each.</p>
+        <div class="stream-earning">↑ ₹60K–1.5L/mo at steady state</div>
+      </div>
+
+      <div class="stream-card">
+        <div class="stream-icon">🏗️</div>
+        <h3>Railway Re-engagement</h3>
+        <p>The Railway Board consultant scheme runs until Dec 2026. Retired officers (up to age 65) work as consultants at last pay minus basic pension, with TA/DA. Classified as consulting — pension continues unaffected. Also check RITES, RVNL, IRCON, and DFCCIL career portals.</p>
+        <div class="stream-earning">↑ Pension-safe consulting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CERTIFICATIONS ═══════════ -->
+<section class="cert-section">
+  <div class="content-wrap">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications — What to Get, What to Skip</h2>
+    <p class="section-desc">
+      Ranked by return on investment. The first three are non-negotiable; the rest can wait.
+    </p>
+
+    <div class="cert-table-wrap">
+      <table class="cert-table">
+        <thead>
+          <tr>
+            <th>Certification</th>
+            <th>Cost</th>
+            <th>Time</th>
+            <th>Priority</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="cert-name">NISM V-A (MF Distributor)</span></td>
+            <td>₹1,500</td>
+            <td>1–2 weeks</td>
+            <td><span class="priority-badge priority-essential">Essential</span></td>
+            <td>Required for ARN; gateway to MF distribution income</td>
+          </tr>
+          <tr>
+            <td><span class="cert-name">AMFI ARN Registration</span></td>
+            <td>₹3,540</td>
+            <td>2–3 weeks</td>
+            <td><span class="priority-badge priority-essential">Essential</span></td>
+            <td>Legal requirement to distribute mutual funds</td>
+          </tr>
+          <tr>
+            <td><span class="cert-name">NISM VIII (Equity Derivatives)</span></td>
+            <td>₹1,500</td>
+            <td>2 weeks</td>
+            <td><span class="priority-badge priority-high">High</span></td>
+            <td>Required for Zerodha/broker AP registration</td>
+          </tr>
+          <tr>
+            <td><span class="cert-name">SEBI Investor Certification</span></td>
+            <td>Free</td>
+            <td>1 day</td>
+            <td><span class="priority-badge priority-free">Free — Do Now</span></td>
+            <td>Instant credibility boost at sice.nism.ac.in</td>
+          </tr>
+          <tr>
+            <td><span class="cert-name">NISM X-A + X-B (Investment Adviser)</span></td>
+            <td>₹3,000</td>
+            <td>2–3 months</td>
+            <td><span class="priority-badge priority-medium">Medium</span></td>
+            <td>Only if pursuing SEBI RIA (₹1.2L+ total)</td>
+          </tr>
+          <tr>
+            <td><span class="cert-name">CFP (Certified Financial Planner)</span></td>
+            <td>₹1.5–2L</td>
+            <td>10–18 months</td>
+            <td><span class="priority-badge priority-low">Low for Now</span></td>
+            <td>Expensive; consider after practice is established</td>
+          </tr>
+          <tr>
+            <td><span class="cert-name">NSE Academy / NCFM</span></td>
+            <td>₹1.5–4K</td>
+            <td>2–4 weeks</td>
+            <td><span class="priority-badge priority-optional">Optional</span></td>
+            <td>Knowledge add-on, not required for registration</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legal-callout">
+      <h4>⚠ Critical Legal Note</h4>
+      <p>
+        Giving specific buy/sell recommendations on WhatsApp or Telegram without SEBI registration as a Research Analyst or Investment Adviser is <strong>illegal</strong>. General financial education, market commentary, and teaching concepts is perfectly legal — personalized stock/fund recommendations for a fee is not.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PLATFORMS ═══════════ -->
+<section class="platforms-section">
+  <div class="content-wrap">
+    <div class="section-label">Discovery</div>
+    <h2 class="section-title">Platforms Built for This Profile</h2>
+    <p class="section-desc">
+      From specialized portals for retired officers to mainstream job boards — where to get found.
+    </p>
+
+    <div class="platform-group">
+      <div class="platform-group-title"><span class="emoji">⭐</span> For Retired Officers</div>
+      <div class="platform-chips">
+        <div class="platform-chip">Afsir.in <span class="chip-tag">Ex-Govt Only</span></div>
+        <div class="platform-chip">WisdomCircle <span class="chip-tag">50+ Professionals</span></div>
+        <div class="platform-chip">RetirementJobs.in <span class="chip-tag">Flexible Roles</span></div>
+      </div>
+    </div>
+
+    <div class="platform-group">
+      <div class="platform-group-title"><span class="emoji">💼</span> Job Search</div>
+      <div class="platform-chips">
+        <div class="platform-chip">LinkedIn</div>
+        <div class="platform-chip">Naukri.com</div>
+        <div class="platform-chip">Indeed India</div>
+        <div class="platform-chip">Internshala</div>
+      </div>
+    </div>
+
+    <div class="platform-group">
+      <div class="platform-group-title"><span class="emoji">🎯</span> Teaching & Tutoring</div>
+      <div class="platform-chips">
+        <div class="platform-chip">UrbanPro</div>
+        <div class="platform-chip">Superprof <span class="chip-tag">Avg ₹729/hr</span></div>
+        <div class="platform-chip">Unacademy</div>
+      </div>
+    </div>
+
+    <div class="platform-group">
+      <div class="platform-group-title"><span class="emoji">🏢</span> Bhopal Networking — MP Nagar</div>
+      <div class="platform-chips">
+        <div class="platform-chip">NIFA (Nirman Institute)</div>
+        <div class="platform-chip">Blue Chip Institute</div>
+        <div class="platform-chip">KICM</div>
+        <div class="platform-chip">Taking Forward</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ONLINE PRESENCE ═══════════ -->
+<section class="online-section">
+  <div class="content-wrap">
+    <div class="section-label">Scale Beyond Bhopal</div>
+    <h2 class="section-title">Building Online Income Channels</h2>
+    <p class="section-desc">
+      Remote and online work creates income that scales beyond the local market. Ranked by effort-to-reward ratio.
+    </p>
+
+    <div class="online-grid">
+      <div class="online-card">
+        <div class="card-emoji">🎬</div>
+        <h4>Hindi YouTube Channel</h4>
+        <p>Finance is among India's highest CPM niches (₹165–250/1K views). Daily market analysis, Kite tutorials, SIP explainers. Equipment: smartphone, ₹500 ring light, ₹300 lapel mic, free editing apps.</p>
+        <div class="revenue-note">→ Monetizable in 6–12 months</div>
+      </div>
+      <div class="online-card">
+        <div class="card-emoji">📚</div>
+        <h4>Udemy Course</h4>
+        <p>One-time creation, passive income. Retain 97% of revenue when driving sales through own links. "Stock Market for Beginners in Hindi" or "Technical Analysis Masterclass."</p>
+        <div class="revenue-note">→ 97% revenue on own referrals</div>
+      </div>
+      <div class="online-card">
+        <div class="card-emoji">✍️</div>
+        <h4>Finance Content Writing</h4>
+        <p>₹0.70–₹3 per word on Pepper Content and Wittypen. Hindi finance writers are in shorter supply than English ones — genuine competitive advantage.</p>
+        <div class="revenue-note">→ ₹0.70–₹3 per word</div>
+      </div>
+      <div class="online-card">
+        <div class="card-emoji">📧</div>
+        <h4>Substack Newsletter</h4>
+        <p>Free to start, 10% platform cut. Weekly Indian market analysis. Charge ₹200–500/month per subscriber for premium insights.</p>
+        <div class="revenue-note">→ Substack takes only 10%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PENSION BANNER ═══════════ -->
+<div class="pension-banner">
+  <h3>Your Pension is <span>Completely Safe</span></h3>
+  <p>
+    Railway pension is unaffected by any private or commercial work — MF distribution, sub-broker activity, teaching, freelancing, or consulting. The only requirement: if retired less than one year ago, obtain Railway Board permission before accepting commercial employment (CCS Pension Rules, Rule 10). After one year, no permission needed. GST registration required only if annual income exceeds ₹20 lakh.
+  </p>
+</div>
+
+<!-- ═══════════ 90-DAY PLAN ═══════════ -->
+<section class="plan-section">
+  <div class="content-wrap">
+    <div class="section-label">The Roadmap</div>
+    <h2 class="section-title">90-Day Launch Plan</h2>
+    <p class="section-desc">
+      From zero to multiple income streams in three months. Each phase builds on the last.
+    </p>
+
+    <div class="plan-phases">
+      <div class="plan-phase">
+        <div class="phase-days">Days 1–15</div>
+        <div class="phase-title">Foundation</div>
+        <ul class="phase-tasks">
+          <li>Take free SEBI Investor Certification</li>
+          <li>Book NISM V-A exam & study</li>
+          <li>Create profiles on Afsir.in, WisdomCircle, LinkedIn, Naukri</li>
+          <li>Register on UrbanPro & Superprof</li>
+        </ul>
+      </div>
+
+      <div class="plan-phase">
+        <div class="phase-days">Days 15–30</div>
+        <div class="phase-title">Certify</div>
+        <ul class="phase-tasks">
+          <li>Pass NISM V-A exam</li>
+          <li>Apply for ARN</li>
+          <li>Book NISM Series VIII exam</li>
+          <li>Start YouTube channel (3–4 intro videos)</li>
+          <li>Visit institutes in MP Nagar</li>
+        </ul>
+      </div>
+
+      <div class="plan-phase">
+        <div class="phase-days">Days 30–60</div>
+        <div class="phase-title">Launch</div>
+        <ul class="phase-tasks">
+          <li>Receive ARN; join NJ Wealth / BSE StAR</li>
+          <li>Begin distributing MFs to network</li>
+          <li>Pass NISM VIII; apply for Zerodha AP</li>
+          <li>Conduct free workshop at railway colony</li>
+          <li>Reach out to 5–10 CA firms</li>
+        </ul>
+      </div>
+
+      <div class="plan-phase">
+        <div class="phase-days">Days 60–90</div>
+        <div class="phase-title">Scale</div>
+        <ul class="phase-tasks">
+          <li>Onboard 10–20 MF clients</li>
+          <li>Launch first paid training batch</li>
+          <li>Upload Udemy course</li>
+          <li>Apply to Unacademy</li>
+          <li>Build "Bhopal Investors Circle" WhatsApp group</li>
+          <li>Check RITES, RVNL, IRCTC for vacancies</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="closing-quote">
+    Total startup investment: under ₹20,000.<br>
+    The most important step is simply the <em>first one.</em>
+  </div>
+  <p class="closing-sub">Book the NISM exam this week.</p>
+</footer>
+<div class="footer-bar"></div>
+
+</body>
+</html>
